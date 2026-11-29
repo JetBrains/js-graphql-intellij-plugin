@@ -1,43 +1,6 @@
 load("@community//build:jps_module.bzl", "jps_module")
-load("@community//platform/build-scripts/bazel-rules:dist_plugin.bzl", "dist_plugin")
 load("@community//platform/build-scripts/bazel-rules:ij_plugin.bzl", "ij_plugin")
 load("@rules_jvm//:jvm.bzl", "jvm_library")
-
-### auto-generated section `dev intellij.graphql` start
-dist_plugin(
-    content_modules = {
-        "intellij.graphql.javascript": "//plugins/js-graphql/javascript",
-        "intellij.graphql.langInjection": "//plugins/js-graphql/langInjection",
-        "intellij.graphql.yaml": "//plugins/js-graphql/yaml",
-        "intellij.graphql.libraries": "//plugins/js-graphql/libraries",
-    },
-    descriptor = "resources/META-INF/plugin.xml",
-    jars = {
-        "lib/graphql.jar": [
-            "intellij.graphql",
-            "intellij.graphql.javascript",
-            "intellij.graphql.langInjection",
-            "intellij.graphql.yaml",
-        ],
-        "lib/intellij.graphql.libraries.jar": [
-            "intellij.graphql.libraries",
-            "@ultimate_lib//:graphql-libraries-atlassian-commonmark",
-            "@ultimate_lib//:graphql-libraries-graphql-java-dataloader",
-            "@ultimate_lib//:graphql-libraries-io-github-cdimascio-dotenv-kotlin",
-            "@ultimate_lib//:graphql-libraries-reactivestreams-reactive-streams",
-        ],
-    },
-    main_module = "intellij.graphql",
-    mode_refused_content_modules = {
-        "frontend": [
-            "intellij.graphql.javascript",
-            "intellij.graphql.langInjection",
-            "intellij.graphql.yaml",
-        ],
-    },
-    module_labels = {"intellij.graphql": "//plugins/js-graphql:graphql"},
-)
-### auto-generated section `dev intellij.graphql` end
 
 ### auto-generated section `build intellij.graphql` start
 jvm_library(
