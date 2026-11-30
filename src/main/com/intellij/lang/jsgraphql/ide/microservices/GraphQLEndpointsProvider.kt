@@ -17,7 +17,6 @@ import com.intellij.microservices.endpoints.FrameworkPresentation
 import com.intellij.microservices.endpoints.GRAPH_QL_TYPE
 import com.intellij.microservices.endpoints.ModuleEndpointsFilter
 import com.intellij.navigation.ItemPresentation
-import com.intellij.openapi.module.Module
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.ModificationTracker
 import com.intellij.openapi.vfs.VirtualFile
@@ -61,19 +60,12 @@ internal class GraphQLEndpointsProvider<E : GraphQLElement> : EndpointsProvider<
     return FileTypeIndex.getFiles(GraphQLFileType.INSTANCE, GlobalSearchScope.allScope(project))
   }
 
-  private fun getGraphQLFiles(module: Module): Collection<VirtualFile> {
-    return FileTypeIndex.getFiles(GraphQLFileType.INSTANCE, module.moduleScope)
-  }
-
   override fun getEndpointGroups(project: Project, filter: EndpointsFilter): Iterable<GraphQLFile> {
     if (filter !is ModuleEndpointsFilter) return emptyList()
 
-    val module: Module = filter.module
-    val qlFiles = getGraphQLFiles(module)
-    return if (qlFiles.isEmpty()) emptyList()
-    else qlFiles.map {
-      PsiManager.getInstance(project).findFile(it)
-    }.filterIsInstance<GraphQLFile>()
+    val psiManager = PsiManager.getInstance(project)
+    return FileTypeIndex.getFiles(GraphQLFileType.INSTANCE, filter.contentSearchScope)
+      .mapNotNull { psiManager.findFile(it) as? GraphQLFile }
   }
 
   override fun getEndpoints(group: GraphQLFile): Iterable<GraphQLEndpoint> {
