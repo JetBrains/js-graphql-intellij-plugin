@@ -50,7 +50,6 @@ jvm_library(
         "@community//libraries/gson",
         "//plugins/JavaScriptLanguage/javascript-common",
         "//plugins/JavaScriptLanguage/javascript-psi-impl",
-        "//plugins/JavaScriptLanguage/js-analysis-impl:javascript-analysis-impl",
     ],
 )
 ### auto-generated section `build intellij.graphql.javascript` end
