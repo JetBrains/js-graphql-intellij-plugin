@@ -13,7 +13,6 @@ import com.intellij.platform.workspace.storage.url.VirtualFileUrl
 
 @GeneratedCodeApiVersion(3)
 interface GraphQLNodeModulesEntityBuilder : WorkspaceEntityBuilder<GraphQLNodeModulesEntity> {
-  override var entitySource: EntitySource
   var roots: MutableSet<VirtualFileUrl>
 }
 

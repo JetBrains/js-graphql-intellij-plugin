@@ -5,7 +5,6 @@ package com.intellij.lang.jsgraphql.schema.library.impl
 import com.intellij.lang.jsgraphql.schema.library.GraphQLLibraryAttachmentScope
 import com.intellij.lang.jsgraphql.schema.library.GraphQLLibraryEntity
 import com.intellij.lang.jsgraphql.schema.library.GraphQLLibraryEntityBuilder
-import com.intellij.platform.workspace.storage.ConnectionId
 import com.intellij.platform.workspace.storage.EntitySource
 import com.intellij.platform.workspace.storage.GeneratedCodeApiVersion
 import com.intellij.platform.workspace.storage.GeneratedCodeImplVersion
@@ -26,7 +25,6 @@ import com.intellij.platform.workspace.storage.url.VirtualFileUrl
 @OptIn(WorkspaceEntityInternalApi::class)
 internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEntityData) : GraphQLLibraryEntity,
                                                                                             WorkspaceEntityBase(dataSource) {
-
   override val identifier: String
     get() {
       readField("identifier")
@@ -54,16 +52,11 @@ internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEn
       return dataSource.entitySource
     }
 
-  override fun connectionIdList(): List<ConnectionId> {
-    return emptyList()
-  }
-
   internal class Builder(result: GraphQLLibraryEntityData?) :
     ModifiableWorkspaceEntityBase<GraphQLLibraryEntity, GraphQLLibraryEntityData>(result), GraphQLLibraryEntityBuilder {
     internal constructor() : this(GraphQLLibraryEntityData())
 
     override fun checkInitialization() {
-      val _diff = diff
       if (!getEntityData().isEntitySourceInitialized()) {
         error("Field WorkspaceEntity#entitySource should be initialized")
       }
@@ -78,10 +71,6 @@ internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEn
       }
     }
 
-    override fun connectionIdList(): List<ConnectionId> {
-      return emptyList()
-    }
-
     override fun afterModification() {
       val collection_roots = getEntityData().roots
       if (collection_roots is MutableWorkspaceSet<*>) {
@@ -89,7 +78,6 @@ internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEn
       }
     }
 
-    // Relabeling code, move information from dataSource to this builder
     override fun relabel(dataSource: WorkspaceEntity, parents: Set<WorkspaceEntity>?) {
       dataSource as GraphQLLibraryEntity
       if (this.entitySource != dataSource.entitySource) this.entitySource = dataSource.entitySource
@@ -101,49 +89,42 @@ internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEn
       updateChildToParentReferences(parents)
     }
 
-    override var entitySource: EntitySource
-      get() = getEntityData().entitySource
-      set(value) {
-        checkModificationAllowed()
-        getEntityData(true).entitySource = value
-        changedProperty.add("entitySource")
-      }
     override var identifier: String
       get() = getEntityData().identifier
       set(value) {
         checkModificationAllowed()
         getEntityData(true).identifier = value
-        changedProperty.add("identifier")
+        addChangedProperty("identifier")
       }
     override var displayName: String
       get() = getEntityData().displayName
       set(value) {
         checkModificationAllowed()
         getEntityData(true).displayName = value
-        changedProperty.add("displayName")
+        addChangedProperty("displayName")
       }
     override var description: String?
       get() = getEntityData().description
       set(value) {
         checkModificationAllowed()
         getEntityData(true).description = value
-        changedProperty.add("description")
+        addChangedProperty("description")
       }
     override var attachmentScope: GraphQLLibraryAttachmentScope
       get() = getEntityData().attachmentScope
       set(value) {
         checkModificationAllowed()
         getEntityData(true).attachmentScope = value
-        changedProperty.add("attachmentScope")
+        addChangedProperty("attachmentScope")
       }
     private val rootsUpdater: (value: Set<VirtualFileUrl>) -> Unit = { value ->
-      changedProperty.add("roots")
+      addChangedProperty("roots")
     }
     override var roots: MutableSet<VirtualFileUrl>
       get() {
         val collection_roots = getEntityData().roots
         if (collection_roots !is MutableWorkspaceSet) return collection_roots
-        if (diff == null || modifiable.get()) {
+        if (outOfDiffOrModifiable()) {
           collection_roots.setModificationUpdateAction(rootsUpdater)
         }
         else {
@@ -193,11 +174,6 @@ internal class GraphQLLibraryEntityData : WorkspaceEntityData<GraphQLLibraryEnti
       this.description = this@GraphQLLibraryEntityData.description
       this.attachmentScope = this@GraphQLLibraryEntityData.attachmentScope
     }
-  }
-
-  override fun getRequiredParents(): List<Class<out WorkspaceEntity>> {
-    val res = mutableListOf<Class<out WorkspaceEntity>>()
-    return res
   }
 
   override fun equals(other: Any?): Boolean {

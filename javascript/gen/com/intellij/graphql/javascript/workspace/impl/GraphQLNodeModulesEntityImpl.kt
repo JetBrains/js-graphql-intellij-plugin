@@ -4,7 +4,6 @@ package com.intellij.graphql.javascript.workspace.impl
 
 import com.intellij.graphql.javascript.workspace.GraphQLNodeModulesEntity
 import com.intellij.graphql.javascript.workspace.GraphQLNodeModulesEntityBuilder
-import com.intellij.platform.workspace.storage.ConnectionId
 import com.intellij.platform.workspace.storage.EntitySource
 import com.intellij.platform.workspace.storage.GeneratedCodeApiVersion
 import com.intellij.platform.workspace.storage.GeneratedCodeImplVersion
@@ -25,7 +24,6 @@ import com.intellij.platform.workspace.storage.url.VirtualFileUrl
 @OptIn(WorkspaceEntityInternalApi::class)
 internal class GraphQLNodeModulesEntityImpl(private val dataSource: GraphQLNodeModulesEntityData) : GraphQLNodeModulesEntity,
                                                                                                     WorkspaceEntityBase(dataSource) {
-
   override val roots: Set<VirtualFileUrl>
     get() {
       readField("roots")
@@ -37,26 +35,17 @@ internal class GraphQLNodeModulesEntityImpl(private val dataSource: GraphQLNodeM
       return dataSource.entitySource
     }
 
-  override fun connectionIdList(): List<ConnectionId> {
-    return emptyList()
-  }
-
   internal class Builder(result: GraphQLNodeModulesEntityData?) :
     ModifiableWorkspaceEntityBase<GraphQLNodeModulesEntity, GraphQLNodeModulesEntityData>(result), GraphQLNodeModulesEntityBuilder {
     internal constructor() : this(GraphQLNodeModulesEntityData())
 
     override fun checkInitialization() {
-      val _diff = diff
       if (!getEntityData().isEntitySourceInitialized()) {
         error("Field WorkspaceEntity#entitySource should be initialized")
       }
       if (!getEntityData().isRootsInitialized()) {
         error("Field GraphQLNodeModulesEntity#roots should be initialized")
       }
-    }
-
-    override fun connectionIdList(): List<ConnectionId> {
-      return emptyList()
     }
 
     override fun afterModification() {
@@ -66,7 +55,6 @@ internal class GraphQLNodeModulesEntityImpl(private val dataSource: GraphQLNodeM
       }
     }
 
-    // Relabeling code, move information from dataSource to this builder
     override fun relabel(dataSource: WorkspaceEntity, parents: Set<WorkspaceEntity>?) {
       dataSource as GraphQLNodeModulesEntity
       if (this.entitySource != dataSource.entitySource) this.entitySource = dataSource.entitySource
@@ -74,21 +62,14 @@ internal class GraphQLNodeModulesEntityImpl(private val dataSource: GraphQLNodeM
       updateChildToParentReferences(parents)
     }
 
-    override var entitySource: EntitySource
-      get() = getEntityData().entitySource
-      set(value) {
-        checkModificationAllowed()
-        getEntityData(true).entitySource = value
-        changedProperty.add("entitySource")
-      }
     private val rootsUpdater: (value: Set<VirtualFileUrl>) -> Unit = { value ->
-      changedProperty.add("roots")
+      addChangedProperty("roots")
     }
     override var roots: MutableSet<VirtualFileUrl>
       get() {
         val collection_roots = getEntityData().roots
         if (collection_roots !is MutableWorkspaceSet) return collection_roots
-        if (diff == null || modifiable.get()) {
+        if (outOfDiffOrModifiable()) {
           collection_roots.setModificationUpdateAction(rootsUpdater)
         }
         else {
@@ -129,11 +110,6 @@ internal class GraphQLNodeModulesEntityData : WorkspaceEntityData<GraphQLNodeMod
 
   override fun createDetachedEntity(parents: List<WorkspaceEntityBuilder<*>>): WorkspaceEntityBuilder<*> {
     return GraphQLNodeModulesEntity(roots, entitySource)
-  }
-
-  override fun getRequiredParents(): List<Class<out WorkspaceEntity>> {
-    val res = mutableListOf<Class<out WorkspaceEntity>>()
-    return res
   }
 
   override fun equals(other: Any?): Boolean {
