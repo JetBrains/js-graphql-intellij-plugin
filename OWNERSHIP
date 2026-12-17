@@ -1,1 +1,7 @@
 owner 'JS/TS Engineering'
+
+# Backported from 'master' branch, plugins/js-graphql/gen/OWNERSHIP, review class 'generated'
+/gen/**/*Modifications.kt
+/gen/**/impl/*Impl.kt
+# review-class: generated
+owner 'JS/TS Engineering'
