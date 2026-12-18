@@ -27,6 +27,11 @@ class GraphQLNewFileAction : CreateFileFromTemplateAction(), DumbAware {
     return module != null
   }
 
+  /** The dialog makes a smart pointer to the new file in its project, so it needs the project of the target directory. */
+  override fun createDialogBuilder(project: Project, dataContext: DataContext): CreateFileFromTemplateDialog.Builder =
+    super.createDialogBuilder(LangDataKeys.IDE_VIEW.getData(dataContext)?.directories?.map { it.project }?.distinct()?.singleOrNull()
+                              ?: project, dataContext)
+
   override fun getActionName(directory: PsiDirectory, newName: String, templateName: String): String {
     return GraphQLBundle.message("graphql.action.create.file.from.template.name", newName)
   }
