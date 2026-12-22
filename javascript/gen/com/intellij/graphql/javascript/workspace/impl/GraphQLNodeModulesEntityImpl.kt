@@ -49,6 +49,7 @@ internal class GraphQLNodeModulesEntityImpl(private val dataSource: GraphQLNodeM
     }
 
     override fun afterModification() {
+      super.afterModification()
       val collection_roots = getEntityData().roots
       if (collection_roots is MutableWorkspaceSet<*>) {
         collection_roots.cleanModificationUpdateAction()
@@ -63,7 +64,7 @@ internal class GraphQLNodeModulesEntityImpl(private val dataSource: GraphQLNodeM
     }
 
     private val rootsUpdater: (value: Set<VirtualFileUrl>) -> Unit = { value ->
-      addChangedProperty("roots")
+      propertyChanged()
     }
     override var roots: MutableSet<VirtualFileUrl>
       get() {

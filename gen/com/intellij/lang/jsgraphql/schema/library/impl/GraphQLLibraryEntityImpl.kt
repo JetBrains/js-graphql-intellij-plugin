@@ -72,6 +72,7 @@ internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEn
     }
 
     override fun afterModification() {
+      super.afterModification()
       val collection_roots = getEntityData().roots
       if (collection_roots is MutableWorkspaceSet<*>) {
         collection_roots.cleanModificationUpdateAction()
@@ -94,31 +95,31 @@ internal class GraphQLLibraryEntityImpl(private val dataSource: GraphQLLibraryEn
       set(value) {
         checkModificationAllowed()
         getEntityData(true).identifier = value
-        addChangedProperty("identifier")
+        propertyChanged()
       }
     override var displayName: String
       get() = getEntityData().displayName
       set(value) {
         checkModificationAllowed()
         getEntityData(true).displayName = value
-        addChangedProperty("displayName")
+        propertyChanged()
       }
     override var description: String?
       get() = getEntityData().description
       set(value) {
         checkModificationAllowed()
         getEntityData(true).description = value
-        addChangedProperty("description")
+        propertyChanged()
       }
     override var attachmentScope: GraphQLLibraryAttachmentScope
       get() = getEntityData().attachmentScope
       set(value) {
         checkModificationAllowed()
         getEntityData(true).attachmentScope = value
-        addChangedProperty("attachmentScope")
+        propertyChanged()
       }
     private val rootsUpdater: (value: Set<VirtualFileUrl>) -> Unit = { value ->
-      addChangedProperty("roots")
+      propertyChanged()
     }
     override var roots: MutableSet<VirtualFileUrl>
       get() {
